@@ -1,0 +1,13 @@
+import { useEffect, useState } from 'react';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
+import api from '../services/api';
+import ChartCard from '../components/ChartCard';
+import SummaryCard from '../components/SummaryCard';
+import Loading from '../components/Loading';
+import Notification from '../components/Notification';
+import { formatCurrency } from '../utils/formatCurrency';
+import { Wallet, ArrowDownCircle, PiggyBank } from 'lucide-react';
+const colors=['#16a34a','#ef4444','#eab308','#0ea5e9','#8b5cf6','#f97316','#64748b'];
+export default function MonthlyReports(){const now=new Date();const [month,setMonth]=useState(now.getMonth()+1);const [year,setYear]=useState(now.getFullYear());const [data,setData]=useState(null);const [error,setError]=useState('');
+useEffect(()=>{api.get('/reports/monthly',{params:{month,year}}).then(({data})=>setData(data.data)).catch((e)=>setError(e.message));},[month,year]);
+return <><div className="page-heading"><div><p className="eyebrow">Period analysis</p><h2>Monthly Report</h2></div><div className="period-controls"><select value={month} onChange={(e)=>setMonth(+e.target.value)}>{Array.from({length:12},(_,i)=><option value={i+1} key={i}>{new Date(2026,i,1).toLocaleString('en-IN',{month:'long'})}</option>)}</select><input type="number" min="2000" value={year} onChange={(e)=>setYear(+e.target.value)}/></div></div><Notification message={error}/>{!data?<Loading/>:<><div className="summary-grid"><SummaryCard title="Monthly Income" value={formatCurrency(data.income)} icon={Wallet} tone="income"/><SummaryCard title="Monthly Expenses" value={formatCurrency(data.expenses)} icon={ArrowDownCircle} tone="expense"/><SummaryCard title="Monthly Savings" value={formatCurrency(data.savings)} icon={PiggyBank} tone="savings"/></div><div className="charts-grid"><ChartCard title="Category Breakdown"><div className="chart"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={data.categoryBreakdown} dataKey="amount" nameKey="name" outerRadius="78%">{data.categoryBreakdown.map((_,i)=><Cell key={i} fill={colors[i%colors.length]}/>)}</Pie><Tooltip/></PieChart></ResponsiveContainer></div></ChartCard><ChartCard title="Income vs Expenses"><div className="chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={[{name:'Total',income:data.income,expenses:data.expenses}]}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="name"/><YAxis/><Tooltip/><Bar dataKey="income" fill="#16a34a"/><Bar dataKey="expenses" fill="#ef4444"/></BarChart></ResponsiveContainer></div></ChartCard></div></>}</>}

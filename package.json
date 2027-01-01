@@ -1,0 +1,10 @@
+{
+  "name": "personal-income-expense-tracker",
+  "private": true,
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "check:backend": "Get-ChildItem backend -Recurse -Filter *.js | ForEach-Object { node --check $_.FullName }"
+  }
+}

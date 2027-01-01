@@ -1,0 +1,2 @@
+import useAuth from '../hooks/useAuth';
+export default function Profile(){const {user,logout}=useAuth();return <><div className="page-heading"><div><p className="eyebrow">Account details</p><h2>Profile</h2></div></div><section className="profile-card"><div className="profile-avatar">{user?.name?.charAt(0)?.toUpperCase()}</div><div><p>Full name</p><strong>{user?.name}</strong><p>Email address</p><strong>{user?.email}</strong></div><button className="secondary-button" onClick={logout}>Sign out</button></section></>}

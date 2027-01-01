@@ -1,0 +1,1 @@
+export default function ChartCard({ title, subtitle, children, action }) { return <section className="chart-card"><div className="chart-header"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>{action}</div>{children}</section>; }
