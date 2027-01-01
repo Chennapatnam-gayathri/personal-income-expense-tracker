@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Personal Income & Expense Tracker
 
 A full-stack MERN application for recording personal income and expenses, reviewing financial trends, and tracking monthly savings goals. It does not include income-tax calculations or tax filing features.
