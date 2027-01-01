@@ -177,27 +177,6 @@ The application is technically implemented, but the following evidence must be c
 Code0, also written CodeZero, is an AI engineering workspace inside VS Code. It indexes repositories into a system-wide graph, provides Git context for the local checkout, and gives coding agents repository context that may otherwise be unavailable when a relevant repository is not checked out locally.
 
 Code0 is designed around a context-first workflow:
-
-1. Understand the codebase.
-2. Plan the requested change.
-3. Approve the change.
-4. Let the coding agent implement it with repository context.
-
-According to the provided Code0 description, indexing, Git operations, and agent turns run locally, and source files do not leave the user's machine.
-
-Code0 was required by the assessment. The available repository/session evidence does not verify that Code0 was installed or used for the implementation, so this README does not claim specific Code0 assistance without supporting activity records.
-
-Before submission, replace the placeholders below with real Code0 activity details. For each entry, preserve the original task/prompt, explain how Code0 helped, list the independent checks performed, and describe the final result.
-
-| No. | Development task | How Code0 helped | Independent verification | Final outcome |
-| --- | --- | --- | --- | --- |
-| 1 | [Add the genuine Code0 task or prompt] | [Describe Code0's specific assistance] | [Add build, test, browser, or API evidence] | [Describe the verified outcome] |
-| 2 | [Add the genuine Code0 task or prompt] | [Describe Code0's specific assistance] | [Add build, test, browser, or API evidence] | [Describe the verified outcome] |
-| 3 | [Add the genuine Code0 task or prompt] | [Describe Code0's specific assistance] | [Add build, test, browser, or API evidence] | [Describe the verified outcome] |
-| 4 | [Optional fifth genuine task] | [Describe Code0's specific assistance] | [Add build, test, browser, or API evidence] | [Describe the verified outcome] |
-
-Recommended examples, only if genuinely performed with Code0:
-
 - Understanding and documenting the existing application structure.
 - Developing or refactoring a React component or page.
 - Creating or debugging an Express route/controller.
@@ -215,13 +194,6 @@ Final submission evidence should be placed in a `screenshots/` folder and linked
 4. Income create/edit/delete flow.
 5. Monthly or yearly report.
 6. Savings goal progress.
-
-A short screen recording can also be linked here:
-
-- [Application screenshots](./screenshots/)
-- [Short application demonstration](./demo/finova-demo.mp4)
-
-Replace the demonstration link with the final public/demo link before submission. Do not commit private credentials or personal financial data in screenshots or recordings.
 
 ## Known Limitations
 
